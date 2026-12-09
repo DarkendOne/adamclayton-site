@@ -3,16 +3,637 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Resume of Adam A. Clayton — Senior Software Engineer specializing in Distributed Backend Systems, Fintech, and Applied AI." />
   <title>Adam A. Clayton — Senior Software Engineer</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.6; color: #1a1a1a; }
-    h1 { margin-bottom: 0.25rem; }
-    .subtitle { color: #555; margin-top: 0; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --chip-bg: #f1f5f9;
+      --chip-text: #1e293b;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.12);
+        --border: #1e293b;
+        --chip-bg: #1e293b;
+        --chip-text: #e2e8f0;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.35rem 0;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin: 0 0 0.85rem 0;
+    }
+
+    .summary {
+      margin: 0 0 1.25rem 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 68ch;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a.contact-item:hover {
+      color: var(--accent);
+    }
+
+    .contact-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .print-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 1.5rem 0;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .job {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .job:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .job-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .company {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .role {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0 0 0.6rem 0;
+    }
+
+    .date {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .job ul {
+      margin: 0.5rem 0 0 0;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+    }
+
+    .job li {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .job li:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+    }
+
+    .tag {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 0.6rem 0;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-chip {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .skills-notes {
+      margin: 1.25rem 0 0 0;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .skills-notes li {
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+
+    .edu-school {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .edu-degree {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin: 0.15rem 0 0 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.75rem 2.5rem;
+      }
+
+      header, section {
+        padding: 1.5rem 1.25rem;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .job-header, .edu-item {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --text: #000000;
+        --text-secondary: #222222;
+        --text-muted: #444444;
+        --accent: #000000;
+        --border: #cccccc;
+        --chip-bg: #f3f4f6;
+        --chip-text: #111111;
+      }
+
+      body {
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      header, section {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin-bottom: 1.1rem;
+      }
+
+      .print-btn, footer {
+        display: none;
+      }
+
+      .job {
+        padding-bottom: 0.85rem;
+        margin-bottom: 0.85rem;
+        page-break-inside: avoid;
+      }
+
+      .timeline {
+        gap: 0.5rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Adam A. Clayton</h1>
-  <p class="subtitle">Senior Software Engineer — Distributed Backend Systems, Fintech &amp; Applied AI</p>
-  <p>14+ years building high-throughput credit platforms, cloud-native backend services, and production LLM/RAG workflows.</p>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Adam A. Clayton</h1>
+          <p class="subtitle">Senior Software Engineer — Distributed Backend Systems, Fintech &amp; Applied AI</p>
+        </div>
+        <button class="print-btn" onclick="window.print()" type="button" aria-label="Print or save resume as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / PDF
+        </button>
+      </div>
+      <p class="summary">
+        14+ years building high-throughput credit platforms, cloud-native backend services, and production LLM/RAG workflows.
+      </p>
+      <div class="contact-bar">
+        <a class="contact-item" href="mailto:claytad@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          claytad@gmail.com
+        </a>
+        <a class="contact-item" href="tel:+13014521073">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          301-452-1073
+        </a>
+        <a class="contact-item" href="https://github.com/DarkendOne" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          github.com/DarkendOne
+        </a>
+        <a class="contact-item" href="https://adamclayton.dev">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          adamclayton.dev
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Work Experience</h2>
+        <div class="timeline">
+          <article class="job">
+            <div class="job-header">
+              <h3 class="company">Capital One</h3>
+              <span class="date">03/2024 – Present</span>
+            </div>
+            <p class="role">Senior Software Engineer</p>
+            <ul>
+              <li>Developed an application to evaluate all of the Capital One applications against the Capital One standards.</li>
+              <li>Worked on a RAG-based chatbot for answering questions related to standards; the chatbot used the Llama 3 model to answer questions based on internal documentation.</li>
+              <li>Developed AI skills for helping employees fill out applications.</li>
+              <li>Worked on integrating AI agent recommendations into an expedited internal application process for new applications.</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">RAG</span>
+              <span class="tag">Llama 3</span>
+              <span class="tag">AI Agents &amp; Skills</span>
+              <span class="tag">Enterprise Architecture Standards</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-header">
+              <h3 class="company">PayPal</h3>
+              <span class="date">03/2020 – 03/2024</span>
+            </div>
+            <p class="role">Senior Software Engineer</p>
+            <ul>
+              <li>Worked on the Credit authorizations applications that processed all Credit applications.</li>
+              <li>Migrated the authorization system to use a new decisioning system that used a new machine learning model to make credit decisions.</li>
+              <li>Integrated a new credit bureau into the authorization flow.</li>
+              <li>Worked on Java 11 backend applications with an Oracle DB on PayPal’s OpenStack.</li>
+              <li>Maintained PayPal Credit’s Synchrony Gateway, which handled all queries that went to Synchrony.</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Java 11</span>
+              <span class="tag">Oracle DB</span>
+              <span class="tag">OpenStack</span>
+              <span class="tag">ML Credit Decisioning</span>
+              <span class="tag">Credit Authorizations</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-header">
+              <h3 class="company">Alliance Data</h3>
+              <span class="date">01/2019 – 03/2020</span>
+            </div>
+            <p class="role">Senior Software Engineer</p>
+            <ul>
+              <li>Maintained the Blispay product and worked on developing a new system for new credit products.</li>
+              <li>Worked on the new backend, built on Kotlin and Java 11, using an RDS Postgres DB and running on AWS EC2 servers.</li>
+              <li>Led the effort to develop a new batch system in Kotlin with an RDS Postgres DB, deployed to AWS Linux servers, monitored by CloudWatch, with logging infrastructure set up in Sumo Logic.</li>
+              <li>Prototyped the main backend application to work on AWS ECS and be managed by AWS CloudFormation.</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Java 11</span>
+              <span class="tag">AWS RDS Postgres</span>
+              <span class="tag">AWS EC2 &amp; ECS</span>
+              <span class="tag">CloudFormation</span>
+              <span class="tag">CloudWatch</span>
+              <span class="tag">Sumo Logic</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-header">
+              <h3 class="company">Blispay</h3>
+              <span class="date">07/2016 – 01/2019</span>
+            </div>
+            <p class="role">Senior Software Engineer</p>
+            <ul>
+              <li>Worked on various credit system service applications as part of a small team supporting the credit product.</li>
+              <li>Worked extensively on implementing random forest machine learning algorithms to eliminate fraudulent applications based on past fraud experiences.</li>
+              <li>Worked extensively on batch and analytics systems that used Java, Postgres RDS, Python scripts, and Bash scripts to process credit card applications and transactions.</li>
+              <li>Worked on the backend, built on Java 8, using an RDS Postgres DB and running on AWS EC2 servers.</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Java 8</span>
+              <span class="tag">Python</span>
+              <span class="tag">Bash</span>
+              <span class="tag">Postgres RDS</span>
+              <span class="tag">AWS EC2</span>
+              <span class="tag">Random Forest ML</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-header">
+              <h3 class="company">PayPal</h3>
+              <span class="date">07/2012 – 07/2016</span>
+            </div>
+            <p class="role">Java Software Engineer</p>
+            <ul>
+              <li>Worked on various credit system service applications written in Java 8, built to work on PayPal’s OpenStack implementation, and backed by Oracle DB.</li>
+              <li>Developed a new notification service in Java 8 that facilitated the sending of all notifications originating from PayPal Credit, built to ensure reliable once-only delivery to PayPal customers.</li>
+              <li>Worked on the PayPal Credit platform team to build and maintain application frameworks for use across the company.</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Java 8</span>
+              <span class="tag">Oracle DB</span>
+              <span class="tag">OpenStack</span>
+              <span class="tag">Distributed Messaging</span>
+              <span class="tag">Platform Frameworks</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Job-Specific Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Programming Languages</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">Kotlin</span>
+              <span class="skill-chip">Go</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Bash</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Frameworks &amp; Application Stack</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Spring</span>
+              <span class="skill-chip">Hibernate</span>
+              <span class="skill-chip">Node.js</span>
+              <span class="skill-chip">Jetty</span>
+              <span class="skill-chip">Jersey</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Databases</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">AWS RDS Postgres</span>
+              <span class="skill-chip">Oracle DB</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Cloud, Build &amp; AI</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">AWS (EC2, ECS, RDS, CloudFormation)</span>
+              <span class="skill-chip">OpenStack</span>
+              <span class="skill-chip">Maven</span>
+              <span class="skill-chip">Gradle</span>
+              <span class="skill-chip">RAG &amp; Llama 3</span>
+              <span class="skill-chip">AI Agents</span>
+            </div>
+          </div>
+        </div>
+        <ul class="skills-notes">
+          <li>Extensive knowledge and experience in computer programming (primarily TypeScript, Java, Kotlin, Go, and Python).</li>
+          <li>Experience with relational databases, primarily Postgres, Postgres RDS, and Oracle.</li>
+          <li>Significant experience building Java applications with Hibernate, Spring, Jetty, and Jersey, as well as building Node.js applications.</li>
+          <li>Extensive knowledge and experience with Maven and Gradle build toolchains, and cloud infrastructure on AWS and OpenStack.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div class="edu-list">
+          <div class="edu-item">
+            <div>
+              <h3 class="edu-school">Johns Hopkins University</h3>
+              <p class="edu-degree">M.S. in Computer Science &middot; Class of 2012</p>
+            </div>
+            <span class="date">2010 – 2012</span>
+          </div>
+
+          <div class="edu-item">
+            <div>
+              <h3 class="edu-school">Massachusetts Institute of Technology</h3>
+              <p class="edu-degree">B.S. in Course 6-2 (Electrical Engineering and Computer Science) &middot; Class of 2009</p>
+            </div>
+            <span class="date">2005 – 2009</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Adam A. Clayton &middot; Hosted on GitHub Pages
+    </footer>
+  </div>
 </body>
 </html>
